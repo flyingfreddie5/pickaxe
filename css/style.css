@@ -1,0 +1,431 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #050300;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 16px 8px 40px;
+}
+
+/* ── GAME WRAPPER ── */
+#pg {
+  font-family: 'Press Start 2P', monospace;
+  background: #0a0a0a;
+  max-width: 390px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #ff9900;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+#pg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(255,153,0,0.03) 3px, rgba(255,153,0,0.03) 4px);
+  pointer-events: none;
+  z-index: 200;
+}
+
+/* ── SCREENS ── */
+.scr {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 16px;
+}
+.scr.hidden { display: none; }
+
+/* ── NAME SCREEN ── */
+.logo {
+  font-size: 12px;
+  color: #ff9900;
+  margin-top: 16px;
+  letter-spacing: 3px;
+  animation: flicker 4s infinite;
+}
+.logo-sub {
+  font-size: 8px;
+  color: #ff9900;
+  opacity: .6;
+  margin: 8px 0 20px;
+  letter-spacing: 2px;
+}
+.label {
+  font-size: 9px;
+  color: #fff;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+.label-dim {
+  font-size: 7px;
+  color: #ff9900;
+  opacity: .6;
+  margin: 4px 0 12px;
+  letter-spacing: 1px;
+}
+.footer-note {
+  font-size: 6px;
+  color: #333;
+  margin-top: 16px;
+}
+
+.name-input {
+  font-family: 'Press Start 2P', monospace;
+  background: #000;
+  color: #ff9900;
+  border: 2px solid #ff9900;
+  border-radius: 3px;
+  padding: 14px;
+  font-size: 12px;
+  width: 100%;
+  max-width: 300px;
+  margin: 12px 0;
+  outline: none;
+  text-align: center;
+  letter-spacing: 3px;
+}
+.name-input::placeholder { color: #553300; }
+.name-input:focus { border-color: #ffcc00; }
+
+/* CHARACTER PREVIEW */
+#prev-wrap {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0;
+}
+#prev-c {
+  image-rendering: pixelated;
+  width: 80px;
+  height: 120px;
+  border: 2px solid #ff9900;
+  border-radius: 4px;
+}
+.prev-name { font-size: 9px; color: #ffcc00; }
+.prev-cls  { font-size: 7px; color: #ff9900; }
+
+/* BUDGET */
+.budget-row {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0;
+  width: 100%;
+  max-width: 300px;
+}
+.bud {
+  font-family: 'Press Start 2P', monospace;
+  flex: 1;
+  background: #000;
+  color: #ff9900;
+  border: 2px solid #553300;
+  padding: 12px 0;
+  font-size: 10px;
+  cursor: pointer;
+  border-radius: 3px;
+  text-align: center;
+  transition: all .1s;
+}
+.bud.on, .bud:hover {
+  background: #1a0f00;
+  border-color: #ff9900;
+  color: #ffcc00;
+}
+
+/* ── BUTTONS ── */
+.btn {
+  font-family: 'Press Start 2P', monospace;
+  background: #ff9900;
+  color: #000;
+  border: none;
+  padding: 14px 28px;
+  font-size: 11px;
+  cursor: pointer;
+  border-radius: 3px;
+  margin-top: 12px;
+  letter-spacing: 1px;
+  transition: transform .1s, background .1s;
+  width: 100%;
+  max-width: 300px;
+  display: block;
+}
+.btn:hover { background: #ffcc44; }
+.btn:active { transform: scale(.97); }
+.btn.ghost {
+  background: #000;
+  color: #ff9900;
+  border: 2px solid #ff9900;
+  font-size: 9px;
+  padding: 12px 20px;
+  margin-top: 8px;
+}
+.btn.ghost:hover { background: #1a0f00; }
+
+/* ── HUD ── */
+.hud {
+  display: flex;
+  width: 100%;
+  background: #111;
+  border-bottom: 2px solid #ff9900;
+}
+.hud-cell {
+  flex: 1;
+  padding: 8px 4px;
+  text-align: center;
+  border-right: 1px solid #333;
+}
+.hud-cell:last-child { border-right: none; }
+.hud-cell.dark { background: #0d0800; }
+.hud-lbl {
+  font-size: 7px;
+  color: #ff9900;
+  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 5px;
+}
+.hud-val {
+  font-size: 13px;
+  color: #fff;
+  display: block;
+  line-height: 1;
+}
+.hud-val.small { font-size: 9px; }
+.hud-val.yellow { color: #ffcc00; }
+
+#timer-num {
+  font-size: 22px;
+  color: #ffcc00;
+  display: block;
+  line-height: 1;
+}
+#timer-num.urgent {
+  color: #ff2200;
+  animation: timerPulse .35s infinite;
+}
+#timer-lbl {
+  font-size: 6px;
+  color: #ff9900;
+  display: block;
+  margin-top: 3px;
+}
+
+/* ── BUDGET BAR ── */
+#bar-wrap {
+  width: 100%;
+  padding: 6px 12px 5px;
+  background: #111;
+  border-bottom: 2px solid #333;
+}
+#bar-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-size: 7px;
+  color: #ff9900;
+}
+#bar-bg {
+  background: #333;
+  border-radius: 3px;
+  height: 10px;
+}
+#bar-fill {
+  height: 10px;
+  border-radius: 3px;
+  background: #ff9900;
+  width: 100%;
+  transition: width .15s, background .3s;
+}
+
+/* ── LIVE DATA STRIP ── */
+#live-strip {
+  display: flex;
+  width: 100%;
+  background: #0d0800;
+  border-bottom: 2px solid #333;
+  padding: 5px 0;
+}
+.live-item {
+  flex: 1;
+  text-align: center;
+  border-right: 1px solid #222;
+  padding: 2px 4px;
+}
+.live-item:last-child { border-right: none; }
+.live-lbl {
+  font-size: 5px;
+  color: #ff9900;
+  display: block;
+  margin-bottom: 3px;
+  letter-spacing: 1px;
+}
+.live-val {
+  font-size: 7px;
+  color: #ffcc00;
+  display: block;
+}
+
+/* ── GAME STAGE ── */
+#game-stage {
+  width: 100%;
+  height: 360px;
+  position: relative;
+  overflow: hidden;
+}
+#gc { display: block; image-rendering: pixelated; }
+
+/* ── HINT BAR ── */
+.hint-bar {
+  width: 100%;
+  background: #1a0f00;
+  border-top: 2px solid #ff9900;
+  border-bottom: 2px solid #553300;
+  padding: 10px 12px;
+  text-align: center;
+}
+.hint-bar span {
+  font-size: 9px;
+  color: #ffcc00;
+  letter-spacing: 1px;
+}
+
+/* ── RESULT SCREEN ── */
+.result-title {
+  font-size: 11px;
+  color: #ff9900;
+  margin-top: 8px;
+  letter-spacing: 2px;
+}
+.ml-banner {
+  display: none;
+  background: #1a0800;
+  border: 2px solid #ff9900;
+  border-radius: 4px;
+  padding: 10px;
+  text-align: center;
+  margin: 8px 0;
+  animation: pulse2 .6s ease-out;
+  width: 100%;
+  max-width: 340px;
+}
+.ml-title { font-size: 10px; color: #ffcc00; margin-bottom: 4px; }
+.ml-sub   { font-size: 8px;  color: #ff9900; }
+.ore-total {
+  font-size: 30px;
+  color: #ff9900;
+  text-shadow: 0 0 12px #ff9900;
+  margin: 10px 0 2px;
+  animation: pulse2 .8s ease-out;
+}
+.ore-label { font-size: 9px; color: #ffcc00; margin-bottom: 10px; }
+
+.srow { display: flex; gap: 8px; margin: 8px 0; width: 100%; max-width: 340px; }
+.sbox {
+  flex: 1;
+  background: #111;
+  border: 2px solid #333;
+  border-radius: 4px;
+  padding: 10px 4px;
+  text-align: center;
+}
+.slbl { font-size: 7px; color: #ff9900; display: block; margin-bottom: 6px; }
+.snum { font-size: 13px; color: #fff; display: block; }
+
+.fee-box {
+  background: #111;
+  border: 2px solid #333;
+  border-radius: 4px;
+  padding: 12px;
+  width: 100%;
+  max-width: 340px;
+  margin: 6px 0;
+}
+.fee-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid #222;
+}
+.fee-row.last { border: none; }
+.fee-lbl { color: #ff9900; }
+.fee-val { color: #fff; }
+.fee-val.red { color: #ff6644; }
+
+.log-label {
+  font-size: 8px;
+  color: #ff9900;
+  margin-bottom: 6px;
+  width: 100%;
+  max-width: 340px;
+  letter-spacing: 1px;
+}
+#r-log {
+  background: #111;
+  border: 2px solid #333;
+  border-radius: 4px;
+  padding: 8px;
+  width: 100%;
+  max-width: 340px;
+  max-height: 100px;
+  overflow-y: auto;
+  margin: 0 0 8px;
+}
+#r-log div {
+  font-size: 7px;
+  padding: 5px 0;
+  border-bottom: 1px solid #222;
+  display: flex;
+  justify-content: space-between;
+  color: #888;
+}
+
+/* ── PARTICLES ── */
+#particles-c {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 180;
+}
+
+/* ── ORE POP ── */
+.ore-pop {
+  position: absolute;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  color: #ffcc00;
+  pointer-events: none;
+  z-index: 190;
+  animation: oreTick 1s ease-out forwards;
+  text-shadow: 0 0 8px #ff9900;
+  white-space: nowrap;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes flicker {
+  0%,95%,100% { opacity: 1; }
+  96% { opacity: .6; }
+  97% { opacity: 1; }
+  98% { opacity: .5; }
+}
+@keyframes timerPulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+@keyframes pulse2 {
+  0% { transform: scale(.5); opacity: 0; }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes oreTick {
+  0%   { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-50px); }
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <title>PICKAXE — ORE Mining</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+  <div id="pg">
+    <canvas id="particles-c" width="390" height="700"></canvas>
+
+    <!-- NAME SCREEN -->
+    <div class="scr" id="scr-name">
+      <div class="logo">⛏ PICKAXE</div>
+      <div class="logo-sub">ORE MINING · 60 SECOND ROUNDS</div>
+
+      <div class="label">YOUR MINER NAME</div>
+      <input class="name-input" id="inp-name" maxlength="12" placeholder="SATOSHI" autocomplete="off" spellcheck="false"/>
+
+      <div id="prev-wrap">
+        <canvas id="prev-c" width="32" height="48"></canvas>
+        <div class="prev-name" id="prev-name"></div>
+        <div class="prev-cls" id="prev-cls"></div>
+      </div>
+
+      <div class="label" style="margin-top:12px;">STARTING BUDGET</div>
+      <div class="budget-row">
+        <div class="bud on" onclick="pickBudget(this,5)">$5</div>
+        <div class="bud" onclick="pickBudget(this,10)">$10</div>
+        <div class="bud" onclick="pickBudget(this,25)">$25</div>
+        <div class="bud" onclick="pickBudget(this,50)">$50</div>
+      </div>
+      <div class="label-dim">THROW AS MANY AXES AS YOU CAN IN 60s</div>
+
+      <button class="btn" id="btn-start" onclick="startGame()" style="display:none;">START ROUND ▶</button>
+      <div class="footer-note">SAME NAME = SAME CHARACTER ALWAYS</div>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div class="scr hidden" id="scr-game" style="padding:0;">
+      <div class="hud">
+        <div class="hud-cell">
+          <span class="hud-lbl">MINER</span>
+          <span class="hud-val small" id="h-name">-</span>
+        </div>
+        <div class="hud-cell dark">
+          <span class="hud-lbl">TIME LEFT</span>
+          <span id="timer-num">60</span>
+          <span id="timer-lbl">SECONDS</span>
+        </div>
+        <div class="hud-cell">
+          <span class="hud-lbl">BUDGET</span>
+          <span class="hud-val" id="h-cash">$0.00</span>
+        </div>
+        <div class="hud-cell">
+          <span class="hud-lbl">ORE</span>
+          <span class="hud-val yellow" id="h-ore">0.000</span>
+        </div>
+      </div>
+
+      <div id="bar-wrap">
+        <div id="bar-top">
+          <span>BUDGET REMAINING</span>
+          <span id="bar-pct">100%</span>
+        </div>
+        <div id="bar-bg"><div id="bar-fill"></div></div>
+      </div>
+
+      <!-- LIVE DATA STRIP -->
+      <div id="live-strip">
+        <div class="live-item">
+          <span class="live-lbl">MOTHERLODE</span>
+          <span class="live-val" id="live-ml">— ORE</span>
+        </div>
+        <div class="live-item">
+          <span class="live-lbl">ORE PRICE</span>
+          <span class="live-val" id="live-price">—</span>
+        </div>
+        <div class="live-item">
+          <span class="live-lbl">ROUND</span>
+          <span class="live-val" id="live-round">—</span>
+        </div>
+        <div class="live-item">
+          <span class="live-lbl">MINERS</span>
+          <span class="live-val" id="live-miners">244</span>
+        </div>
+      </div>
+
+      <div id="game-stage">
+        <canvas id="gc" width="390" height="360"></canvas>
+      </div>
+
+      <div class="hint-bar"><span id="hint">...</span></div>
+      <button class="btn ghost" onclick="endRound()" style="margin:8px auto;">END ROUND EARLY</button>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div class="scr hidden" id="scr-result" style="padding:14px 16px;">
+      <div class="result-title" id="r-title">ROUND OVER</div>
+      <div id="r-ml" class="ml-banner">
+        <div class="ml-title">⚡ MOTHERLODE HIT ⚡</div>
+        <div class="ml-sub">JACKPOT THIS ROUND!</div>
+      </div>
+      <div id="r-ore" class="ore-total">+0.000</div>
+      <div class="ore-label">ORE MINED THIS ROUND</div>
+      <div class="srow">
+        <div class="sbox"><span class="slbl">AXES THROWN</span><span class="snum" id="r-throws">0</span></div>
+        <div class="sbox"><span class="slbl">BLOCKS WON</span><span class="snum" id="r-wins">0</span></div>
+        <div class="sbox"><span class="slbl">SPENT</span><span class="snum" id="r-spent">$0</span></div>
+      </div>
+      <div class="fee-box">
+        <div class="fee-row"><span class="fee-lbl">ORE VALUE (~$44)</span><span class="fee-val" id="r-val">-</span></div>
+        <div class="fee-row"><span class="fee-lbl">DEPLOYED</span><span class="fee-val" id="r-dep">-</span></div>
+        <div class="fee-row last"><span class="fee-lbl">PROTOCOL FEE (10%)</span><span class="fee-val red" id="r-fee">-</span></div>
+      </div>
+      <div class="log-label">THROW LOG</div>
+      <div id="r-log"></div>
+      <button class="btn" onclick="newRound()">THROW AGAIN ▶</button>
+      <button class="btn ghost" onclick="showName()">◀ CHANGE MINER</button>
+    </div>
+  </div>
+
+  <script src="js/char.js"></script>
+  <script src="js/draw.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/rpc.js"></script>
+</body>
+</html>
